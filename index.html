@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Face Studio V4.7</title>
+<style>
+:root{--bg:#f1f0ee;--card:#fff;--line:#e2e0dc;--ink:#1f1f1f;--mute:#6b6b6b;--v45:#2f6fd6;--v45s:#e6eefb;--v46:#0f8a6a;--v46s:#e2f4ee;--acc:var(--v46);--accs:var(--v46s)}
+body.v45{--acc:var(--v45);--accs:var(--v45s)}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:14px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:650}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:#f7f6f4}
+.seg button{border:0;background:transparent;padding:6px 13px;border-radius:8px;font:inherit;cursor:pointer;color:var(--mute);display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.seg button b{font-size:14px;color:var(--ink)}.seg button small{font-size:11px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button.on[data-v="45"] b{color:var(--v45)}.seg button.on[data-v="46"] b{color:var(--v46)}
+.chip{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--accs);color:var(--acc);font-weight:600}
+.sp{flex:1}
+.app{display:grid;grid-template-columns:190px minmax(0,1fr) 360px;gap:12px;padding:12px;height:calc(100vh - 58px)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;gap:10px;align-items:center;border:0;background:transparent;text-align:left;padding:10px;border-radius:9px;font:inherit;cursor:pointer;color:var(--ink)}
+nav button .n{width:22px;height:22px;border-radius:6px;background:#efeeeb;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}
+nav button.on{background:var(--accs);color:var(--acc);font-weight:600}nav button.on .n{background:var(--acc);color:#fff}
+nav .sep{height:1px;background:var(--line);margin:8px 4px}nav .foot{margin-top:auto;font-size:11px;color:var(--mute);padding:8px}
+.center{display:flex;flex-direction:column;gap:10px;min-height:0}
+#stage{flex:1;background:#2c2c2c;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden;min-height:260px}
+#stage canvas{max-width:100%;max-height:100%;object-fit:contain;width:100%;height:100%}
+#stage:fullscreen{border-radius:0}
+.tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:5px 10px;border-radius:8px;z-index:2}
+#status{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;padding:5px 10px;border-radius:8px;z-index:2;margin:0}
+.transport{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;display:flex;align-items:center;gap:10px}
+.transport audio{flex:1;height:36px}
+aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto}
+aside h2{font-size:15px;margin:0 0 4px}.sub{color:var(--mute);font-size:12px;margin:0 0 12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:8px}
+.step{width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;display:grid;place-items:center;flex:none}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+button.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm,.btn.sm{font-size:11px;padding:4px 8px}button.sm.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:11px;background:#f4f3f1;padding:1px 5px;border-radius:4px}
+label{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;gap:8px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=file]{font-size:12px;max-width:100%}
+select{font:inherit;font-size:13px;padding:5px;border:1px solid var(--line);border-radius:8px;width:100%}
+.only46,.only45{display:none}body.v46 .only46{display:block}body.v45 .only45{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.grid button{padding:6px 2px;font-size:12px}
+.grid button.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tab{display:none}.tab.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+.gpt{display:flex;gap:12px;flex-wrap:wrap}.gptL{flex:1 1 170px}.gptR{flex:1 1 210px;margin:0;padding:8px 10px 8px 26px;background:var(--accs);border-radius:9px;font-size:11.5px;line-height:1.4}.gptR li{margin:0 0 5px}
+.detect{margin-top:8px;font-size:12px;padding:8px 10px;border-radius:8px;background:var(--accs)}
+.warn{margin-top:8px;font-size:12px;padding:8px 10px;border-radius:8px;background:#fdecea;color:#7a1f14}
+.lib{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.av{border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:#fafaf9;position:relative}
+.av.on{outline:2px solid var(--acc)}.av img{width:100%;aspect-ratio:1;object-fit:contain;background:#2c2c2c;border-radius:7px;display:block}
+.av b{display:block;font-size:12px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.av .sz{display:block;font-size:10px;color:var(--mute)}
+.av .x{position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:1;padding:0}
+.av .x:hover{background:#c0392b}
+.badge{display:inline-block;font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700;margin-top:3px}.b45{background:var(--v45s);color:var(--v45)}.b46{background:var(--v46s);color:var(--v46)}
+.sw{font-size:11px;font-weight:400;color:var(--mute);display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin:0}.sw input{width:auto}
+.libfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:var(--mute)}
+.empty{font-size:12px;color:var(--mute);padding:14px;text-align:center;border:1px dashed var(--line);border-radius:8px}
+.mode{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:4px 0 6px}.mode button{flex:1;border:0;border-radius:0;padding:7px 4px;font-size:12px}.mode button.on{background:var(--acc);color:#fff}
+.info{font-size:11px;color:var(--mute);margin-top:6px}
+.hstat{margin-top:8px;font-size:12px;padding:6px 10px;border-radius:8px;background:#f4f3f1}
+.readout{padding:6px;background:#f7f6f4;border-radius:8px;font-size:12px;max-height:60px;overflow:auto;margin-top:6px}
+#hairEditor{width:100%;touch-action:none;background:#2c2c2c;border-radius:8px;margin-top:8px;cursor:crosshair}
+#face,#avatarCanvas{display:none!important}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border-radius:99px;font-size:12px;padding:5px 10px}.chips button.on{border-color:var(--acc);background:var(--accs);color:var(--acc);font-weight:600}
+@media(max-width:1150px){.app{grid-template-columns:170px minmax(0,1fr);height:auto}aside{grid-column:2}#stage{min-height:360px}}
+@media(max-width:700px){.app{grid-template-columns:1fr}aside{grid-column:1}nav{flex-direction:row;overflow:auto}nav .foot,nav .sep{display:none}}
+</style></head>
+<body class="v46">
+<header>
+  <h1>Face Studio <span style="font-weight:400;color:var(--mute);font-size:13px">V4.7</span></h1>
+  <span class="sp"></span>
+  <button id="full">Tam ekran</button>
+</header>
+<div class="app">
+  <nav id="nav">
+    <button data-t="avatar" class="on"><span class="n">1</span>Avatar</button>
+    <button data-t="ses"><span class="n">2</span>Ses ve konuşma</button>
+    <button data-t="duygu"><span class="n">3</span>Duygu</button>
+    <button data-t="hareket"><span class="n">4</span>Doğal hareket</button>
+    <button data-t="video"><span class="n">5</span>Video çıktısı</button>
+    <div class="foot">Sırayla ilerleyin: avatar → ses → duygu → hareket → video.</div>
+  </nav>
+
+  <div class="center">
+    <div id="stage"><span class="tag" id="stageTag">Varsayılan yüz</span><p id="status"></p><canvas id="output"></canvas></div>
+    <svg viewBox="0 0 340 290" id="face"></svg><canvas id="avatarCanvas" hidden></canvas>
+    <div class="transport"><audio id="audio" controls preload="metadata"></audio><span class="info" style="margin:0" id="transportInfo">Ses yok</span></div>
+  </div>
+
+  <aside>
+    <div class="tab on" id="t-avatar">
+      <h2>Avatar</h2><p class="sub">Önce avatarı hazırlayın, sonra ZIP'i yükleyin.</p>
+      <div class="card">
+        <h3><span class="step">1</span>ChatGPT'de avatarı hazırlayın</h3>
+        <div class="gpt"><div class="gptL">
+                    <div style="font-size:12px">Prompt: <span class="mono">Avatar Prompt V8</span><br>Sonuç: 83 parça, saç (<span class="mono">hair_top</span> + <span class="mono">hair_front</span>) ayrı. Eski 81 parçalı avatarlar da açılır.</div>
+          <div class="row" style="margin-top:8px"><button class="pri" id="copyPrompt">Promptu kopyala</button><button id="openGpt">ChatGPT'yi aç</button></div>
+          <div class="info" id="copyInfo"></div>
+        </div>
+        <ol class="gptR">
+          <li><b>Fotoğraf + prompt.</b> Fotoğrafınızı ChatGPT'ye yükleyin, promptu yapıştırın. Tarz, kadraj ve kıyafet seçeneklerini sunar; seçiminizi yazın <i>(ör. "2, B, 4")</i>.</li>
+          <li><b>Kontrol + "devam".</b> Avatarı ve parça sayfalarını gösterir. Omuzlar tam mı, yüz size benziyor mu bakın. Beğenirseniz <b>devam</b> yazın; değilse neyin düzelmesini istediğinizi yazın.</li>
+          <li><b>ZIP'i indirin.</b> Parçaları ayırıp <span class="mono">avatar.zip</span> verir. İndirip aşağıdaki 2. adımdan yükleyin.</li>
+        </ol></div>
+      </div>
+      <div class="card">
+        <h3><span class="step">2</span>Avatar ZIP'ini yükleyin</h3>
+        <input type="file" id="avatarFile" accept=".zip">
+        <div class="row" style="margin-top:8px"><button id="defaultFace">Varsayılan yüze dön</button><span id="avatarStatus" class="info" style="margin:0" role="status"></span></div>
+        <div class="detect" id="detect" style="display:none"></div>
+        <div class="warn" id="cutWarn" style="display:none"><b>Uyarı: omuzlar yandan düz kesik.</b> Kesik avatar dosyasının kendisinde; program kesmiyor. Güncel promptlar omuzları tam ve göğüs altına kadar çizdirir.</div>
+      </div>
+      <div class="card">
+        <h3 style="justify-content:space-between">Son açılan avatarlar <label class="sw" title="Kapalıyken yüklenen avatarlar listeye eklenmez"><input type="checkbox" id="libOn" checked> Listeyi tut</label></h3>
+        <div id="libBox"><div class="lib" id="lib"></div>
+          <div class="libfoot" id="libFoot"><span id="libInfo"></span><button class="sm" id="libClear">Tümünü kaldır</button></div>
+          <div class="empty" id="libEmpty">Liste boş. Yüklediğiniz avatarlar burada görünür.</div></div>
+        <div class="empty" id="libOff" style="display:none">Liste kapalı. Yeni yüklenen avatarlar saklanmaz.</div>
+        <div class="info">Listeden kaldırmak yalnızca tarayıcıdaki kopyayı siler; bilgisayarınızdaki ZIP dosyasına dokunulmaz.</div>
+      </div>
+    </div>
+
+    <div class="tab" id="t-ses">
+      <h2>Ses ve konuşma</h2><p class="sub">Ses dosyasını yükleyin; ağız sese göre oynar.</p>
+      <div class="card">
+        <label for="audioFile" style="margin-top:0">Ses dosyası (MP3, WAV, OGG vb.)</label>
+        <input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a">
+        <div class="row" style="margin-top:8px"><button class="pri" id="startAuto">Senkronize et ve oynat</button><button id="pauseAuto">Duraklat</button><button id="stop">Konuşmayı durdur</button></div>
+        <label for="offset">Ağız zamanlama düzeltmesi (ms) <span id="offsetValue">0</span></label><input id="offset" type="range" min="-1000" max="1000" step="20" value="0">
+        <label>Konuşma yoğunluğu <span id="sv">100%</span></label><input id="speech" type="range" min="0" max="100" value="100">
+        <p id="syncStatus" class="info" role="status">Ses dosyası bekleniyor.</p>
+        <div class="readout" id="reading"></div>
+        <div class="info">Rhubarb + Silero VAD + yerel duygu modelleri.</div>
+      </div>
+      <div class="card"><h3>10 konuşma ağız şekli (elle deneme)</h3><div class="grid" id="visemes"></div></div>
+    </div>
+
+    <div class="tab" id="t-duygu">
+      <h2>Duygu</h2><p class="sub">Elle seçin, otomatik bırakın ya da zaman çizelgesi yazın.</p>
+      <div class="card">
+        <label style="justify-content:flex-start;margin-top:0"><input style="width:auto" type="checkbox" id="emotionAuto"> Otomatik duygu (isteğe bağlı)</label>
+        <label>Duygu zaman çizelgesi</label>
+        <p class="info" style="margin-top:2px">Her satıra zaman ve duygu yazın: <b>0:03.5 Mutlu</b> ya da <b>12 şaşkın</b>. Sıra, büyük-küçük harf ve Türkçe karakter önemli değil.</p>
+        <textarea id="moodText" rows="7" spellcheck="false" style="width:100%;box-sizing:border-box;font:13px/1.5 Consolas,monospace;padding:8px;border-radius:8px;border:1px solid #8884;background:transparent;color:inherit;resize:vertical" placeholder="0:00 Nötr&#10;0:03.5 Mutlu&#10;0:07.2 Şaşkın"></textarea>
+        <label style="justify-content:flex-start"><input style="width:auto" type="checkbox" id="moodMark"> Ses çalarken tıkladığım duyguyu o saniyeye yaz</label>
+        <div class="row" style="margin-top:6px"><button id="moodApply">Çizelgeyi uygula</button><button id="moodSample">Örneği yükle</button><button id="moodSave">TXT olarak kaydet</button><button id="clearMood">Çizelgeyi kaldır</button></div>
+        <label>Ya da .txt dosyasından yükleyin</label><input id="moodFile" type="file" accept=".txt,text/plain">
+        <p id="moodStatus" class="info" role="status">Çizelge yok — manuel veya otomatik mod.</p>
+        <details style="margin-top:6px"><summary class="info" style="cursor:pointer">Yazılabilecek 25 duygu adı</summary><p id="moodNames" class="info"></p></details>
+        <label>Duygu yoğunluğu <span id="iv">100%</span></label><input id="intensity" type="range" min="0" max="100" value="100">
+      </div>
+      <div class="card"><h3>25 duygu ve ifade</h3><div class="grid" id="emotions"></div><div class="row" style="margin-top:8px"><button id="reset">Tümünü sıfırla</button></div></div>
+    </div>
+
+    <div class="tab" id="t-hareket">
+      <h2>Doğal hareket</h2><p class="sub">Baş boyundan döner; saç seçilen alan kadar oynar.</p>
+      <div class="card">
+        <h3>Kafa hareketi</h3>
+        <div class="info" style="margin-top:0">Baş, çenesiyle birlikte boyundan tek parça döner; boyun bandı yumuşakça esner, gövde sabit kalır. Miktarı aşağıdaki "Kafa hareketi" ayarı belirler.</div>
+        <label>Ne zaman hareket etsin</label>
+        <div class="mode" id="hmode"><button data-m="rand">Kendiliğinden</button><button data-m="mix">Karışık</button><button data-m="acc">Yalnız vurgularda</button></div>
+        <div class="info" id="hmodeInfo" style="margin-top:0"></div>
+        <label>Hareket hızı <span id="spdV">Orta</span></label><input type="range" id="spd" min="1" max="10" value="5">
+        <div id="waitBox"><label>Bekleme süresi (en kısa – en uzun) <span id="waitV">1 – 5 sn</span></label>
+          <div class="row" style="flex-wrap:nowrap"><input type="range" id="wMin" min="0" max="80" value="10"><input type="range" id="wMax" min="5" max="150" value="50"></div></div>
+        <div id="sensBox"><label>Vurgu hassasiyeti <span id="sensV">Orta</span></label><input type="range" id="sens" min="1" max="10" value="5">
+          <div class="info" id="accentInfo">Vurgular, "Ses ve konuşma" sekmesinde yüklenen sesten bulunur.</div></div>
+        <div class="hstat" id="hstat">—</div>
+      </div>
+      <div class="card">
+        <h3>Saç seçimi</h3>
+        <div class="mode"><button id="mLayer">Katmandan seç</button><button id="mColor" class="on">Renkle seç</button></div>
+        <div id="pLayer" style="display:none"><div class="chips" id="hairChips"></div><div class="info">Katmanın kendisi seçilir; seçili katmanlar oynar. Tam şekli aşağıdaki önizlemede çizgiyle görünür.</div></div>
+        <div id="pColor">
+          <div class="info" style="margin-top:0">"Saçı seç"e basın, önizlemede saça tıklayın: tıkladığınız renge benzeyen bitişik alan seçilir. Kaçan yere tekrar tıklayın.</div>
+          <div class="row" style="margin-top:8px"><button class="sm" id="hairSelect">Saçı seç</button><button class="sm on" id="addB">+ Ekle</button><button class="sm" id="subB">− Çıkar</button><button class="sm" id="hairClear">Temizle</button><button class="sm pri" id="hairDone">Bitti</button></div>
+          <label>Renk benzerliği <span id="tolV">40</span></label><input type="range" id="tol" min="10" max="100" value="40">
+        </div>
+        <p id="hairStatus" class="info">Saç alanı seçilmedi.</p>
+        <canvas id="hairEditor" hidden></canvas>
+      </div>
+      <div class="card"><h3>Hareket ayarları</h3><div id="motionControls"></div></div>
+    </div>
+
+    <div class="tab" id="t-video">
+      <h2>Video çıktısı</h2><p class="sub">30 FPS · MP4 ya da şeffaf WebM</p>
+      <div class="card">
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div><label style="margin-top:0">Arka plan</label><select id="bg"><option value="color">Düz renk</option><option value="transparent">Şeffaf</option><option value="image">Resim</option></select></div>
+          <div><label style="margin-top:0">Renk</label><input type="color" id="bgcolor" value="#303030" style="width:100%;height:32px"></div>
+          <div><label>Çözünürlük</label><select id="res"><option>720</option><option selected>1080</option><option>2160</option></select></div>
+          <div><label>Kadraj</label><select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></div>
+        </div>
+        <label>Arka plan resmi</label><input type="file" id="bgfile" accept="image/*">
+        <label>Avatar boyutu</label><input id="zoom" type="range" min="20" max="200" value="100">
+        <label>Yatay konum</label><input id="posx" type="range" min="-100" max="100" value="0">
+        <label>Dikey konum</label><input id="posy" type="range" min="-100" max="100" value="0">
+      </div>
+      <div class="row"><button class="pri" id="exportVideo">Video oluştur</button><button id="cancelVideo" disabled>İptal</button></div>
+      <p id="exportStatus" class="info">Önce sesi senkronize edin.</p>
+    </div>
+
+  </aside>
+</div>
+<script>
+const emotions=[["Nötr",0,0,0,0,0],["Mutlu",.8,.2,.1,0,.1],["Üzgün",-.7,.3,.1,.2,-.5],["Öfkeli",-.3,-.5,.1,.3,1],["Şaşkın",0,1,.8,0,0],["Korkmuş",-.4,.9,.4,0,-.5],["İğrenmiş",-.5,-.2,.2,.4,.4],["Endişeli",-.4,.5,.1,.1,-.7],["Kahkaha",1,.2,.9,.9,0],["Ağlayan",-.9,.6,.5,.7,-.8],["Utangaç",.35,-.1,0,.3,-.3],["Şüpheci",-.1,.1,0,.4,.5],["Kibirli",.45,-.2,0,.4,.2],["Kararlı",0,-.5,0,.2,.7],["Yorgun",-.15,-.3,.15,.7,0],["Uykulu",0,-.4,.15,.9,0],["Sıkılmış",-.2,-.3,0,.6,0],["Kafası karışmış",-.2,.4,.15,.2,.3],["Heyecanlı",.8,.8,.5,0,0],["Acı çeken",-.8,-.3,.5,.8,.7],["Hayal kırıklığı",-.6,-.2,.1,.5,-.4],["Alaycı",.5,.2,0,.3,.3],["Tiksinmiş",-.7,-.4,.25,.5,.6],["Rahatlamış",.4,0,.15,.7,0],["Dehşete düşmüş",-.5,1,1,0,-.7]];
+const visemes=[["A",1,.85,0],["E",1.25,.35,0],["I / İ",1.3,.16,0],["O / Ö",.55,.7,1],["U / Ü",.35,.3,1],["M / B / P",.85,0,0],["F / V",1,.12,0],["L / D / T / N",1,.45,0],["S / Z / C / Ç / Ş / J",1.15,.18,0],["K / G / H / R / Y",.9,.55,0]];
+const $=id=>document.getElementById(id);let emotion=0,viseme=-1,autoMode=false, silent=false, envelope=null, activeClock=null, loadToken=0;
+let avatar=null, avatarToken=0;
+const emotionKeys='neutral happy sad angry surprised afraid disgusted worried laughing crying shy suspicious arrogant determined tired sleepy bored confused excited pain disappointed mocking repulsed relieved terrified'.split(' ');
+const mouthKeys='A E I O U MBP FV LDTN SZCSJ KGHRY'.split(' ');
+function layeredHair(){return !!(avatar&&(avatar.imgs.hair_front||avatar.imgs.hair_top));}
+function motionTime(){return exporting?exportTime:(!audio.paused?audio.currentTime:(performance.now()-motionStart)/1000);}
+function drawHairLayer(ctx,im,l,c,t){
+ const full=im.width===c.width&&im.height===c.height;
+ const x=full?0:Number(l.x)||0,y=full?0:Number(l.y)||0,w=full?c.width:Number(l.width)||im.width,h=full?c.height:Number(l.height)||im.height;
+ const a=strength(l.name), b=l.hair_bounds;
+ if(!a||!Array.isArray(b)||b.length!==4||!b.every(Number.isFinite)||b[2]<=b[0]||b[3]<=b[1]){ctx.drawImage(im,x,y,w,h);return;}
+ const root=Number.isFinite(l.root_y)?l.root_y:(l.name==='hair_front'?b[1]:b[3]);
+ const span=Math.max(1,Math.abs(b[1]-root),Math.abs(b[3]-root));
+ const phase=l.name==='hair_front'?0.65:0;
+ const amp=Math.min(c.width*.018,(b[2]-b[0])*.12)*a*(Math.sin(t*3.1+phase)+.25*Math.sin(t*6.3+phase));
+ const top=Math.max(0,Math.floor((b[1]-y)*im.height/h)),bottom=Math.min(im.height,Math.ceil((b[3]-y)*im.height/h));
+ if(top>=bottom){ctx.drawImage(im,x,y,w,h);return;}
+ const step=Math.max(1,Math.floor(im.height/256));
+ if(top>0)ctx.drawImage(im,0,0,im.width,top,x,y,w,top*h/im.height);
+ for(let j=top;j<bottom;j+=step){const n=Math.min(step,bottom-j),yy=y+j*h/im.height,weight=Math.min(1,Math.abs(yy+n*h/im.height/2-root)/span);ctx.drawImage(im,0,j,im.width,n,x+amp*weight*weight,yy,w,n*h/im.height);}
+ if(bottom<im.height)ctx.drawImage(im,0,bottom,im.width,im.height-bottom,x,y+bottom*h/im.height,w,(im.height-bottom)*h/im.height);
+}
+function drawAvatar(t){if(!avatar)return;if(t===undefined)t=motionTime();const {m,imgs}=avatar,c=$('avatarCanvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);const f=+$('intensity').value/100, e=f<.15?0:emotion;const eyeState=({1:'happy',2:'sad',3:'angry',4:'wide',5:'wide',7:'wide',8:'happy',9:'sad',14:'half',15:'closed',16:'half',19:'closed',20:'sad',24:'wide'})[e]||'';const browState=({2:'sad',3:'angry',4:'raised',5:'raised',7:'sad',9:'sad',13:'angry',17:'raised',18:'raised',19:'angry',20:'sad',24:'raised'})[e]||'';let selected=new Set();const choose=(base,alt)=>{selected.add(imgs[alt]?alt:base)};for(const side of ['l','r']){choose('eye_'+side,'eye_'+side+'_'+eyeState);choose('brow_'+side,'brow_'+side+'_'+browState);if(eyeState!=='closed'&&eyeState!=='happy')selected.add('pupil_'+side)}const speaking=viseme>=0&&+$('speech').value>0;choose('mouth_rest',speaking?'mouth_'+mouthKeys[viseme]:'emotion_'+emotionKeys[e]);for(const l of [...m.layers].sort((a,b)=>(a.z||0)-(b.z||0))){const n=l.name;const dynamic=/^(eye_|brow_|pupil_|mouth_|emotion_)/.test(n);if(dynamic?!selected.has(n):l.visible===false)continue;const im=imgs[n];if(!im)continue;if(n==='hair_front'||n==='hair_top')drawHairLayer(ctx,im,l,c,t);else if(im.width===c.width&&im.height===c.height)ctx.drawImage(im,0,0);else ctx.drawImage(im,Number(l.x)||0,Number(l.y)||0,Number(l.width)||im.width,Number(l.height)||im.height);}}
+$('avatarFile').onchange=()=>{const f=$('avatarFile').files[0];if(f)loadAvatar(f,f.name,f.name+':'+f.size+':'+f.lastModified,true);};
+$('defaultFace').onclick=()=>{avatarToken++;avatar=null;rig=null;mask=null;maskCanvas=null;maskBox=null;he.hidden=true;$('avatarCanvas').hidden=true;$('face').style.display='';$('avatarFile').value='';$('avatarStatus').textContent=' Varsayılan yüz';$('stageTag').textContent='Varsayılan yüz';$('detect').style.display='none';$('cutWarn').style.display='none';updHairUI();libRender();render();};
+function render(){const e=emotions[emotion],f=+$("intensity").value/100,s=viseme<0?0:+$("speech").value/100,v=viseme<0?[null,1,0,0]:visemes[viseme];const smile=e[1]*f,brow=e[2]*f,squint=e[4]*f,tension=e[5]*f,jaw=silent?0:e[3]*f*(1-s)+v[2]*s,mw=(34+smile*7)*(1-s)+(34*v[1]+smile*4)*s,mh=jaw*23,corner=smile*12*(1-v[3]*s*.8);let h=`<defs><radialGradient id="skin" cx=".36" cy=".27" r=".85"><stop stop-color="#e3e3e3"/><stop offset=".6" stop-color="#b5b5b5"/><stop offset="1" stop-color="#777"/></radialGradient></defs><rect width="340" height="290" rx="12" fill="#303030"/><ellipse cx="89" cy="142" rx="16" ry="28" fill="#aaa"/><ellipse cx="251" cy="142" rx="16" ry="28" fill="#aaa"/><path d="M89 106 C87 45 122 22 170 22 C218 22 253 45 251 106 L245 177 Q240 ${220+jaw*8} 170 ${252+jaw*12} Q100 ${220+jaw*8} 95 177 Z" fill="url(#skin)" stroke="#858585"/>`;
+[130,210].forEach((x,i)=>{h+=`<path d="M${x-23} ${108-brow*15+(i===0?-tension*7:tension*9)} Q${x} ${94-brow*17} ${x+23} ${108-brow*15+(i===0?tension*9:-tension*7)}" fill="none" stroke="#555" stroke-width="${5+Math.max(0,tension)*2}" stroke-linecap="round"/><ellipse cx="${x}" cy="132" rx="21" ry="${Math.max(1,10+brow*3-squint*10)}" fill="#f3f3f3"/><ellipse cx="${x}" cy="132" rx="7" ry="${Math.max(.5,9+brow*2-squint*9)}" fill="#444"/>`});h+='<path d="M168 132 Q164 153 156 169 Q168 179 182 170" fill="none" stroke="#888" stroke-width="4" stroke-linecap="round"/>';
+if(mh>2){h+=`<path d="M${170-mw} ${195-corner} Q170 ${190-mh*.4} ${170+mw} ${195-corner} Q170 ${199+mh*1.6} ${170-mw} ${195-corner} Z" fill="#353535" stroke="#777" stroke-width="2.5"/>`;if(v[3]===0&&viseme!==0&&viseme!==5)h+=`<path d="M${170-mw*.8} ${194-corner*.6} Q170 ${190-mh*.35} ${170+mw*.8} ${194-corner*.6} Q170 ${201-mh*.1} ${170-mw*.8} ${194-corner*.6} Z" fill="#ededed"/>`;if(viseme===7)h+=`<ellipse cx="170" cy="201" rx="${mw*.4}" ry="${mh*.23}" fill="#999"/>`;}else{h+=`<path d="M${170-mw} ${195-corner} Q170 ${195+corner*.7} ${170+mw} ${195-corner}" fill="none" stroke="#626262" stroke-width="${viseme===5?4:3}" stroke-linecap="round"/>`;}
+if(emotion===9)[120,220].forEach(x=>h+=`<path d="M${x} 145 Q${x-8} 161 ${x} 166 Q${x+8} 161 ${x} 145" fill="#eee" opacity="${f*.8}"/>`);$('face').innerHTML=h;drawAvatar();$('status').textContent=e[0]+' — '+(viseme<0?'Konuşma yok':v[0]);$('iv').textContent=$('intensity').value+'%';$('sv').textContent=$('speech').value+'%';[...$('emotions').children].forEach((b,i)=>b.classList.toggle('active',i===emotion));[...$('visemes').children].forEach((b,i)=>b.classList.toggle('active',i===viseme));}
+function buttons(id,items,fn){items.forEach((item,i)=>{const b=document.createElement('button');b.textContent=item[0];b.onclick=()=>{fn(i);render()};$(id).append(b)})}buttons('emotions',emotions,i=>{if($('moodMark').checked){markMood(i);emotion=i;return;}if(timeline.length)return;emotion=i;$("emotionAuto").checked=false;if(!autoMode){viseme=-1;silent=false;}});buttons('visemes',visemes,i=>{if(!autoMode){viseme=i;silent=false;}});$('intensity').oninput=$('speech').oninput=render;$('stop').onclick=()=>{stopAuto();viseme=-1;render()};$('reset').onclick=()=>{stopAuto();emotion=timeline.length?fileMood($('audio').currentTime):0;viseme=-1;$('intensity').value=$('speech').value=100;render()};render();
+
+const audio=$('audio');let timeline=[];let objectURL=null, cues=[], moods=[], spans=[], raf=0, token=0;
+function stopAuto(){autoMode=false;audio.pause();cancelAnimationFrame(raf);silent=true;}
+const map={A:5,B:8,C:1,D:0,E:3,F:4,G:6,H:7,X:-1};
+function at(arr,t){let lo=0,hi=arr.length;while(lo<hi){let m=(lo+hi)>>1;if(arr[m].start<=t)lo=m+1;else hi=m;}let x=arr[lo-1];return x&&t<x.end?x:null;}
+const EMO_EN={neutral:0,happy:1,sad:2,angry:3,surprised:4,afraid:5,disgusted:6,worried:7,laughing:8,crying:9,shy:10,suspicious:11,arrogant:12,determined:13,tired:14,sleepy:15,bored:16,confused:17,excited:18,pain:19,disappointed:20,mocking:21,repulsed:22,relieved:23,terrified:24};
+function foldTr(x){return x.toLocaleLowerCase('tr').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,' ').trim();}
+function emoIndex(name){const f=foldTr(name);const names=emotions.map(e=>foldTr(e[0]));let k=names.indexOf(f);if(k<0&&f.replace(/ /g,'') in EMO_EN)k=EMO_EN[f.replace(/ /g,'')];if(k<0&&f.length>=3){const c=names.map((n,i)=>n.startsWith(f)?i:-1).filter(i=>i>=0);if(c.length===1)k=c[0];}return k;}
+function fmtTime(t){const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1);}
+function parseTimeline(text){const map=new Map();for(const [i,raw] of text.replace(/^﻿/,'').split(/\r?\n/).entries()){const line=raw.replace(/#.*$/,'').trim();if(!line)continue;const m=line.match(/^(?:(\d+):)?(\d+(?:[.,]\d+)?)\s*(?:(?:sn|s)(?![a-zçğıöşü]))?\s*[|\-–=;,\t ]*\s*(\S.*)$/i);if(!m)throw Error('Satır '+(i+1)+': önce zaman, sonra duygu yazın (ör. 0:03.5 Mutlu).');const sec=Number(m[2].replace(',','.'));const start=Number(m[1]||0)*60+sec;if(!Number.isFinite(start)||(m[1]&&sec>=60))throw Error('Satır '+(i+1)+': zaman anlaşılmadı.');const emotion=emoIndex(m[3]);if(emotion<0)throw Error('Satır '+(i+1)+': "'+m[3].trim()+'" duygusu bulunamadı. Aşağıdaki listeden bir ad yazın.');map.set(Math.round(start*1000),{start,emotion});}const rows=[...map.values()].sort((a,b)=>a.start-b.start);if(!rows.length)throw Error('Çizelge boş.');return rows;}
+function fileMood(t){let e=0;for(const row of timeline){if(row.start>t)break;e=row.emotion;}return e;}
+function applyFileMood(){if(timeline.length){emotion=fileMood(audio.currentTime);$('reading').textContent='Dosyadan duygu: '+emotions[emotion][0];render();}}
+let moodToken=0;
+const MOOD_SAMPLE='# Face Studio duygu zaman çizelgesi örneği\n# Biçim: dakika:saniye duygu  (ör. 0:03.5 Mutlu)\n0:00 Nötr\n0:03.5 Mutlu\n0:07.2 Şaşkın\n0:12 Öfkeli\n0:15.5 Üzgün\n0:19 Nötr\n';
+$('moodNames').textContent=emotions.map(e=>e[0]).join(' · ');
+function applyMoodText(label){moodToken++;const txt=$('moodText').value;if(!txt.replace(/#.*$/gm,'').trim()){clearMoodState();return;}try{const rows=parseTimeline(txt);timeline=rows;$('emotionAuto').checked=false;$('emotionAuto').disabled=true;$('moodStatus').textContent=(label?label+' — ':'')+rows.length+' duygu noktası uygulandı. Otomatik duygu kapalı.';applyFileMood();}catch(e){$('moodStatus').textContent='Çizelge uygulanmadı: '+e.message+(timeline.length?' Önceki çizelge geçerli.':'');}}
+function clearMoodState(){moodToken++;timeline=[];$('moodFile').value='';$('emotionAuto').disabled=false;$('emotionAuto').checked=false;$('moodStatus').textContent='Çizelge yok — manuel mod.';$('reading').textContent='';}
+$('moodFile').onchange=async()=>{const f=$('moodFile').files[0];if(!f)return;$('moodText').value=(await f.text()).replace(/^﻿/,'');applyMoodText(f.name);};
+$('moodApply').onclick=()=>applyMoodText('');
+$('moodSample').onclick=()=>{$('moodText').value=MOOD_SAMPLE;applyMoodText('Örnek');};
+$('moodSave').onclick=()=>{const b=new Blob(['﻿'+$('moodText').value],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='duygu.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+$('clearMood').onclick=()=>{$('moodText').value='';clearMoodState();};
+function markMood(i){const t=$('audio').currentTime||0;const lines=$('moodText').value.split(/\r?\n/).filter(l=>l.trim());if(!lines.length&&t>0.05)lines.push('0:00 '+emotions[emotion][0]);lines.push(fmtTime(t)+' '+emotions[i][0]);try{const rows=parseTimeline(lines.join('\n'));$('moodText').value=rows.map(r=>fmtTime(r.start)+' '+emotions[r.emotion][0]).join('\n')+'\n';}catch(e){$('moodText').value=lines.join('\n')+'\n';}applyMoodText('İşaretlendi '+fmtTime(t));}
+function tick(){cancelAnimationFrame(raf);if(audio.paused||audio.ended)return;autoMode=true;let t=audio.currentTime, c=at(cues,t+Number($('offset').value)/1000),m=at(moods,t);viseme=c&&at(spans,t)?(map[c.value]??-1):-1;silent=viseme<0;if(timeline.length)emotion=fileMood(t);else if($('emotionAuto').checked&&m)emotion=m.emotion;render();$('reading').textContent=timeline.length?'Dosyadan duygu: '+emotions[emotion][0]:m&&$('emotionAuto').checked?m.text+' | Ses: '+emotions[m.tone||0][0]+' '+Math.round(m.tone_score*100)+'% | Metin: '+emotions[m.text_emotion||0][0]+' '+Math.round(m.text_score*100)+'% | Seçilen: '+emotions[m.emotion][0]:(silent?'Sessizlik / konuşma yok':'Konuşma');raf=requestAnimationFrame(tick);}
+$('audioFile').onchange=()=>{stopAuto();token++;cues=[];moods=[];spans=[];if(objectURL)URL.revokeObjectURL(objectURL);let f=$('audioFile').files[0];if(f){objectURL=URL.createObjectURL(f);audio.src=objectURL;}viseme=-1;render();$('syncStatus').textContent='Ses hazır. Analiz için başlatın.';$('transportInfo').textContent=f?f.name:'Ses yok';if(f)analyseAccents(f);else{accRms=null;accents=[];accState='';schedA=null;}};
+$('startAuto').onclick=async()=>{let f=$('audioFile').files[0];if(!f)return;let id=++token;stopAuto();$('startAuto').disabled=true;$('syncStatus').textContent='Yerel analiz çalışıyor; uzun kayıtlarda sürebilir.';try{let r=await fetch('/analyse?emotion='+(!timeline.length&&$('emotionAuto').checked?'1':'0'),{method:'POST',body:f});let d=await r.json();if(!r.ok)throw Error(d.error);if(id!==token)return;cues=d.cues;moods=d.moods;spans=d.spans||[];$('syncStatus').textContent='Analiz tamamlandı. '+(d.warning||'');await audio.play();}catch(e){$('syncStatus').textContent=e.message;}finally{$('startAuto').disabled=false;}};
+$('emotionAuto').onchange=()=>{if($('emotionAuto').checked&&!moods.length)$('syncStatus').textContent='Otomatik duygu için kutu seçiliyken yeniden analiz edin.';};
+$('pauseAuto').onclick=()=>audio.pause();$('offset').oninput=()=>{$('offsetValue').textContent=$('offset').value;};audio.onplay=()=>{if(!cues.length){audio.pause();return;}tick();};audio.onpause=audio.onended=()=>{cancelAnimationFrame(raf);viseme=-1;silent=true;render();};audio.onseeked=()=>{if(!audio.paused)tick();else applyFileMood();};audio.onloadedmetadata=applyFileMood;
+
+const motionDefs=[['hair','Saç hareketi (renkle seçilen)',20],['hair_front','Ön saç hareketi',30],['hair_top','Üst saç hareketi',15],['head','Kafa hareketi (boyundan)',25],['breath','Nefes alma',15],['shoulder','Omuz hareketi',10],['accent','Konuşma vurgusu',30]];
+for(const [id,label,value] of motionDefs){const d=document.createElement('div');d.innerHTML=`<label style="justify-content:flex-start;gap:8px"><input style="width:auto" type="checkbox" id="m_${id}" checked>${label}<span id="mv_${id}">${value}%</span></label><input type="range" id="ms_${id}" min="0" max="100" value="${value}">`;$('motionControls').append(d);$('ms_'+id).oninput=()=>{$('mv_'+id).textContent=$('ms_'+id).value+'%';};}
+const strength=id=>$('m_'+id).checked?+$('ms_'+id).value/100:0;
+let hairBox=null,hairDrag=null,exportTime=0,avatarKey='',motionStart=performance.now();
+const he=$('hairEditor'),hc=he.getContext('2d');
+const motionCanvas=document.createElement('canvas'),mc=motionCanvas.getContext('2d');
+function motionSource(source,t){let w=source.width,h=source.height;const shoulder=avatar&&avatar.m.avatar_type==='head_shoulders'?strength('shoulder'):0;if(!shoulder)return source;if(motionCanvas.width!==w||motionCanvas.height!==h){motionCanvas.width=w;motionCanvas.height=h;}mc.clearRect(0,0,w,h);mc.drawImage(source,0,0);let y=Math.floor(h*.76),bh=h-y,dy=h*.008*shoulder*Math.sin(t*2);mc.clearRect(0,y,w,bh);mc.drawImage(source,0,y,w,bh,0,y,w,bh+dy);return motionCanvas;}
+let bgImage=null, exportCancel=false, exporting=false, drawing=0;
+const out=$('output'), oc=out.getContext('2d');
+function dimensions(){let n=+$('res').value,r=$('ratio').value,w=r==='16:9'?Math.round(n*16/9):n,h=r==='9:16'?Math.round(n*16/9):n;return [w+(w%2),h+(h%2)];}
+function paint(source){const [w,h]=dimensions();if(out.width!==w||out.height!==h){out.width=w;out.height=h;}oc.clearRect(0,0,w,h);let b=$('bg').value;if(b==='color'){oc.fillStyle=$('bgcolor').value;oc.fillRect(0,0,w,h);}if(b==='image'&&bgImage){let k=Math.max(w/bgImage.width,h/bgImage.height);oc.drawImage(bgImage,(w-bgImage.width*k)/2,(h-bgImage.height*k)/2,bgImage.width*k,bgImage.height*k);}let sw=source.width,sh=source.height,k=Math.min(w/sw,h/sh)*+$('zoom').value/100;let t=exporting?exportTime:(!audio.paused?audio.currentTime:(performance.now()-motionStart)/1000),accent=viseme>=0?strength('accent'):0,head=strength('head'),breath=strength('breath');source=motionSource(source,t);let angle=avatar?0:headAngleNow(t),lift=h*(breath*.004*Math.sin(t*2)+accent*.004*Math.sin(t*7));oc.save();oc.translate(w/2+w*+$('posx').value/200,h/2+h*+$('posy').value/200+lift);oc.rotate(angle);oc.scale(1,1+breath*.008*Math.sin(t*2));oc.drawImage(source,-sw*k/2,-sh*k/2,sw*k,sh*k);oc.restore();}
+async function compose(){if(avatar){const t=motionTime(),c=$('avatarCanvas');drawAvatar(t);hairWarp(c,t);paint(headWarp(c,headAngleNow(t)));return;}let svg=$('face').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','340');svg.setAttribute('height','290');svg.removeAttribute('style');svg.querySelector('rect')?.remove();let im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));await im.decode();paint(im);}
+async function preview(){try{if(!exporting)await compose();}catch(e){}requestAnimationFrame(preview);}preview();
+$('full').onclick=()=>{$('stage').requestFullscreen().catch(e=>$('exportStatus').textContent=e.message);};
+$('bgfile').onchange=async()=>{let f=$('bgfile').files[0];if(!f)return;let u=URL.createObjectURL(f);try{let im=new Image();im.src=u;await im.decode();bgImage=im;$('bg').value='image';}catch(e){$('exportStatus').textContent=e.message;}finally{URL.revokeObjectURL(u);}};
+$('cancelVideo').onclick=()=>{exportCancel=true;};
+$('exportVideo').onclick=async()=>{if(exporting)return;let f=$('audioFile').files[0];if(!f||!cues.length||!Number.isFinite(audio.duration)){ $('exportStatus').textContent='Önce ses dosyasını senkronize edin.';return;}if($('bg').value==='image'&&!bgImage){$('exportStatus').textContent='Arka plan resmi seçin.';return;}stopAuto();exporting=true;exportCancel=false;let oldEmotion=emotion,oldViseme=viseme,oldSilent=silent;let transparent=$('bg').value==='transparent',ext=transparent?'webm':'mp4';let controls=[...document.querySelectorAll('input,select,button')].filter(x=>x.id!=='cancelVideo'),states=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);$('cancelVideo').disabled=false;let session=null;try{let [w,h]=dimensions(),total=Math.ceil(audio.duration*30);let r=await fetch('/export/start?w='+w+'&h='+h+'&alpha='+(transparent?1:0),{method:'POST',body:f});let d=await r.json();if(!r.ok)throw Error(d.error);session=d.id;for(let i=0;i<total;i++){if(exportCancel)throw Error('İptal edildi.');let t=i/30;exportTime=t;let c=at(cues,t+Number($('offset').value)/1000),m=at(moods,t);viseme=c&&at(spans,t)?(map[c.value]??-1):-1;silent=viseme<0;if(timeline.length)emotion=fileMood(t);else if($('emotionAuto').checked&&m)emotion=m.emotion;render();await compose();let blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));let q=await fetch('/export/frame?id='+session,{method:'POST',body:blob});if(!q.ok)throw Error((await q.json()).error);$('exportStatus').textContent='Video: '+Math.round((i+1)/total*100)+'% ('+(i+1)+'/'+total+')';}let q=await fetch('/export/finish?id='+session,{method:'POST'});if(!q.ok)throw Error((await q.json()).error);let url=URL.createObjectURL(await q.blob()),a=document.createElement('a');a.href=url;a.download='face_studio.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('exportStatus').textContent='Video hazır.';}catch(e){$('exportStatus').textContent=e.message;}finally{if(session)await fetch('/export/cancel?id='+session,{method:'POST'}).catch(()=>{});controls.forEach((x,i)=>x.disabled=states[i]);$('cancelVideo').disabled=true;exporting=false;emotion=oldEmotion;viseme=oldViseme;silent=oldSilent;render();}};
+
+/* ================= V4.7: sürüm seçimi, menü, kitaplık, baş ve saç hareketi ================= */
+function setVer(){updHairUI();}
+document.querySelectorAll('#nav button[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t));if(b.dataset.t==='hareket'&&hairMode==='layer'&&avatar)openEditor();});
+$('copyPrompt').onclick=async()=>{try{const r=await fetch('/prompt/46');if(!r.ok)throw Error('prompt dosyası bulunamadı');const t=(await r.text()).replace(/^﻿/,'');try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();}$('copyInfo').textContent='V8 promptu kopyalandı. ChatGPT\'ye yapıştırın.';}catch(e){$('copyInfo').textContent='Kopyalanamadı: '+e.message;}};
+$('openGpt').onclick=()=>window.open('https://chatgpt.com/','_blank','noopener');
+
+/* ---- avatar yükleme (dosyadan ya da listeden) ---- */
+function layerDraw(ctx,im,l,W,H){if(im.width===W&&im.height===H)ctx.drawImage(im,0,0);else ctx.drawImage(im,Number(l.x)||0,Number(l.y)||0,Number(l.width)||im.width,Number(l.height)||im.height);}
+async function loadAvatar(blob,name,key,fromFile){
+ const id=++avatarToken;$('avatarStatus').textContent=' Avatar açılıyor...';$('detect').style.display='none';$('cutWarn').style.display='none';
+ try{const r=await fetch('/avatar',{method:'POST',body:blob}),d=await r.json();if(!r.ok)throw Error(d.error);
+  const m=d.manifest,imgs={};await Promise.all(Object.entries(d.images).map(async([n,b])=>{const im=new Image();im.src='data:image/png;base64,'+b;await im.decode();imgs[n]=im;}));
+  if(id!==avatarToken)return;
+  const required=['head','eye_l','eye_r','brow_l','brow_r','mouth_rest',...mouthKeys.map(k=>'mouth_'+k)];const missing=required.filter(n=>!imgs[n]);if(missing.length)throw Error('Eksik parçalar: '+missing.join(', '));
+  const c=$('avatarCanvas'),W=Number(m.width)||2048,H=Number(m.height)||2048;if(W>4096||H>4096||W<1||H<1)throw Error('Geçersiz tuval');c.width=W;c.height=H;
+  avatar={m,imgs};avatarKey=key;buildRig();loadHair();c.hidden=false;$('face').style.display='none';
+  const nm=m.avatar_name||name,cnt=Object.keys(imgs).length;$('avatarStatus').textContent=' '+nm+' — '+cnt+' katman';$('stageTag').textContent=nm+' · '+cnt+' katman';
+  const v=layeredHair()?'46':'45';setVer(v);
+  $('detect').innerHTML=v==='46'?'<b>Saç katmanlı avatar (V7).</b> <span class="mono">hair_top</span> / <span class="mono">hair_front</span> var; saç kendiliğinden oynar.':'<b>Eski tip avatar (81 parça).</b> Ayrı saç katmanı yok. Saçın oynaması için "Doğal hareket" sekmesinde saçı renkle seçin.';$('detect').style.display='block';
+  $('cutWarn').style.display=shoulderCut()?'block':'none';
+  render();if(fromFile)await libSave(blob,nm,key,v);else libRender();
+ }catch(e){if(id===avatarToken)$('avatarStatus').textContent=' Hata: '+e.message;}}
+/* omuz yandan düz kesik mi: gövdenin en alt %10'unda sol/sağ kenar aynı sütunda dikey iniyorsa */
+function shoulderCut(){const im=avatar.imgs.head;if(!im)return false;const W=256,H=Math.max(1,Math.round(256*im.height/im.width)),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H).data,L=[],R=[];let bot=-1;
+ for(let y=0;y<H;y++){let a=-1,b=-1;for(let i=0;i<W;i++)if(d[(y*W+i)*4+3]>128){if(a<0)a=i;b=i;}L[y]=a;R[y]=b;if(a>=0)bot=y;}
+ if(bot<0)return false;const n=Math.round(H*.1);const side=(arr,atEdge)=>{const ref=arr[bot];if(atEdge(ref))return false;let k=0;for(let y=Math.max(0,bot-n);y<=bot;y++)if(arr[y]>=0&&Math.abs(arr[y]-ref)<=1)k++;return k>=n*.6;};
+ return side(L,v=>v<=W*.02)||side(R,v=>v>=W*.98);}
+function makeThumb(){const c=$('avatarCanvas'),t=document.createElement('canvas'),s=160/Math.max(c.width,c.height);t.width=Math.round(c.width*s);t.height=Math.round(c.height*s);t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/png');}
+
+/* ---- son açılan avatarlar (tarayıcıda saklanır, kaldırılabilir) ---- */
+const LIBMAX=12;let dbp=null;
+function db(){return dbp||(dbp=new Promise((res,rej)=>{const q=indexedDB.open('facestudio47',1);q.onupgradeneeded=()=>q.result.createObjectStore('avatars',{keyPath:'key'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);}));}
+async function store(mode,fn){const d=await db();return new Promise((res,rej)=>{const tx=d.transaction('avatars',mode),r=fn(tx.objectStore('avatars'));tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error);});}
+async function libAll(){return ((await store('readonly',s=>s.getAll()))||[]).sort((a,b)=>b.time-a.time);}
+async function libSave(blob,name,key,v){if(!$('libOn').checked)return libRender();try{await store('readwrite',s=>s.put({key,name,size:blob.size,ver:v,thumb:makeThumb(),time:Date.now(),blob}));for(const x of (await libAll()).slice(LIBMAX))await store('readwrite',s=>s.delete(x.key));}catch(e){$('libInfo').textContent='Listeye eklenemedi: '+e.message;}libRender();}
+async function libRender(){const on=$('libOn').checked;$('libBox').style.display=on?'':'none';$('libOff').style.display=on?'none':'';if(!on)return;let all=[];try{all=await libAll();}catch(e){}
+ const L=$('lib');L.innerHTML='';
+ for(const x of all){const d=document.createElement('div');d.className='av'+(avatar&&x.key===avatarKey?' on':'');d.title=x.name+' — açmak için tıklayın';
+  d.innerHTML='<img alt=""><b></b><span class="sz"></span><span class="badge b'+x.ver+'">'+(x.ver==='46'?'V7':'Eski tip')+'</span><button class="x" title="Listeden kaldır">×</button>';
+  d.querySelector('img').src=x.thumb;d.querySelector('b').textContent=x.name;d.querySelector('.sz').textContent=(x.size/1048576).toFixed(1)+' MB';
+  d.onclick=async()=>{$('avatarFile').value='';await loadAvatar(x.blob,x.name,x.key,false);if(avatar&&avatarKey===x.key){x.time=Date.now();try{await store('readwrite',s=>s.put(x));}catch(e){}libRender();}};
+  d.querySelector('.x').onclick=async ev=>{ev.stopPropagation();try{await store('readwrite',s=>s.delete(x.key));}catch(e){}libRender();};L.append(d);}
+ $('libEmpty').style.display=all.length?'none':'block';$('libFoot').style.display=all.length?'flex':'none';$('libInfo').textContent=all.length+' avatar';}
+$('libClear').onclick=async()=>{if(!confirm('Listedeki bütün avatarlar kaldırılsın mı? Bilgisayarınızdaki ZIP dosyalarına dokunulmaz.'))return;try{await store('readwrite',s=>s.clear());}catch(e){}libRender();};
+$('libOn').checked=localStorage.getItem('fs47libOn')!=='0';$('libOn').onchange=()=>{try{localStorage.setItem('fs47libOn',$('libOn').checked?'1':'0');}catch(e){}libRender();};
+
+/* ---- baş: çenenin altından eğri kesim, baş tek parça döner, boyun bandı yumuşak esner, gövde sabit ---- */
+let rig=null;
+function buildRig(){rig=null;const {m,imgs}=avatar,W=$('avatarCanvas').width,H=$('avatarCanvas').height;if(!imgs.head)return;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
+ layerDraw(x,imgs.head,m.layers.find(l=>l.name==='head')||{},W,H);const hd=x.getImageData(0,0,W,H).data;
+ x.clearRect(0,0,W,H);for(const l of m.layers)if(/^(mouth_|emotion_)/.test(l.name)&&imgs[l.name])layerDraw(x,imgs[l.name],l,W,H);const fd=x.getImageData(0,0,W,H).data;
+ /* omuz başlangıcı: baş katmanının en dar yerinden sonra genişlemeye başladığı satır */
+ let top=H,bot=0;const wid=new Int32Array(H);for(let y=0;y<H;y++){let a=-1,b=-1;const r=y*W*4;for(let i=0;i<W;i++)if(hd[r+i*4+3]>20){if(a<0)a=i;b=i;}wid[y]=a<0?0:b-a;if(a>=0){top=Math.min(top,y);bot=y;}}
+ if(bot<=top)return;const hh=bot-top;let mr=top+Math.round(hh*.5),mw=1e9;for(let y=mr;y<top+hh*.85;y++)if(wid[y]>0&&wid[y]<mw){mw=wid[y];mr=y;}
+ let S=mr;while(S<bot&&wid[S]<mw*1.12)S++;
+ /* kesim eğrisi: her sütunda çene/sakal katmanlarının alt kenarı (çenenin altı), yoksa omuz çizgisi */
+ const cut=new Int32Array(W);let cy=0,sx=0,n=0;for(let i=0;i<W;i++){let b=-1;for(let y=H-1;y>=0;y--)if(fd[(y*W+i)*4+3]>20){b=y;break;}cut[i]=b>S?b+2:S;if(b>S){sx+=i;n++;cy=Math.max(cy,b);}}
+ const band=Math.round(W*.09);let y0=H,y1=0;for(let i=0;i<W;i++){y0=Math.min(y0,cut[i]);y1=Math.max(y1,cut[i]);}y1=Math.min(H,y1+band);if(y1<=y0)return;
+ const wq=new Uint8Array(W*(y1-y0));for(let y=y0;y<y1;y++)for(let i=0;i<W;i++){const d=y-cut[i];let w=d<=0?1:d>=band?0:1-d/band;if(w>0&&w<1)w=w*w*(3-2*w);wq[(y-y0)*W+i]=Math.round(w*255);}
+ const out=document.createElement('canvas');out.width=W;out.height=H;const ctx=out.getContext('2d');
+ rig={W,H,cut,band,piv:[n?sx/n:W/2,cy||S],y0,y1,S,wq,out,ctx,img:ctx.createImageData(W,y1-y0),C:new Float32Array(256),Sn:new Float32Array(256)};}
+function headWarp(src,ang){if(!rig||Math.abs(ang)<1e-5||src.width!==rig.W||src.height!==rig.H)return src;
+ const {W,H,piv,y0,y1,wq,ctx,img,C,Sn}=rig,px0=piv[0],py0=piv[1];ctx.clearRect(0,0,W,H);
+ ctx.save();ctx.beginPath();ctx.rect(0,0,W,y0);ctx.clip();ctx.translate(px0,py0);ctx.rotate(ang);ctx.translate(-px0,-py0);ctx.drawImage(src,0,0);ctx.restore();
+ if(y1<H)ctx.drawImage(src,0,y1,W,H-y1,0,y1,W,H-y1);
+ const mrg=Math.ceil(Math.abs(ang)*Math.max(W,H))+2,s0=Math.max(0,y0-mrg),s1=Math.min(H,y1+mrg),SH=s1-s0;
+ const S32=new Uint32Array(src.getContext('2d').getImageData(0,s0,W,SH).data.buffer),O32=new Uint32Array(img.data.buffer);
+ for(let k=0;k<256;k++){const a=-ang*k/255;C[k]=Math.cos(a);Sn[k]=Math.sin(a);}
+ for(let y=y0;y<y1;y++){const row=(y-y0)*W,dy=y-py0,srow=(y-s0)*W;for(let x=0;x<W;x++){const k=wq[row+x];if(k===0){O32[row+x]=S32[srow+x];continue;}const dx=x-px0,c=C[k],s=Sn[k],sx=Math.round(px0+c*dx-s*dy),sy=Math.round(py0+s*dx+c*dy)-s0;O32[row+x]=(sx>=0&&sx<W&&sy>=0&&sy<SH)?S32[sy*W+sx]:0;}}
+ ctx.putImageData(img,0,y0);return rig.out;}
+
+/* ---- düzensiz baş hareketi: hareket et, rastgele bekle; vurguda tetiklen. Zamana bağlı ve tekrarlanabilir (video çıktısında da aynı) ---- */
+const MAXA=.085;let hm=localStorage.getItem('fs47hm')||'mix',accRms=null,accHop=1/60,accents=[],accState='',schedA=null,schedI=null,angSm=0;
+if(!['rand','mix','acc'].includes(hm))hm='mix';
+function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+function waitRange(){let a=+$('wMin').value/10,b=+$('wMax').value/10;if(b<a)[a,b]=[b,a];return[a,b];}
+function moveAngle(m,t){return !m?0:t>=m.st+m.dur?m.a1:m.a0+(m.a1-m.a0)*ease(Math.max(0,(t-m.st)/m.dur));}
+function buildSched(T,acc){const R=rng(acc?7:11),rnd=(a,b)=>a+R()*(b-a),[wa,wb]=waitRange(),base=2.2-(+$('spd').value)*.18,A=hm==='rand'?[]:(acc||[]),mv=[];let last=null,ai=0,ph='hold',t=0;
+ const go=(tt,isAcc)=>{const c=moveAngle(last,tt);let tg;if(isAcc)tg=(c>0?-1:1)*rnd(.4,1);else if(R()<.3)tg=rnd(-.15,.15);else{do{tg=rnd(-1,1);}while(Math.abs(tg-c)<.3);}last={st:tt,dur:base*rnd(.75,1.3)*(isAcc?.6:1),a0:c,a1:tg,acc:isAcc};mv.push(last);};
+ let until=hm==='acc'?Infinity:rnd(wa,wb);
+ for(let g=0;g<200000;g++){
+  if(ph==='move'){const end=last.st+last.dur;while(ai<A.length&&A[ai]<last.st)ai++;
+   if(ai<A.length&&A[ai]<end){const a=A[ai++];if(!last.acc&&a-last.st>=last.dur*.5)go(a,true);continue;}
+   t=end;ph='hold';until=hm==='acc'?Infinity:end+rnd(wa,wb);if(t>T)break;}
+  else{while(ai<A.length&&A[ai]<t)ai++;const a=ai<A.length?A[ai]:Infinity;if(a===Infinity&&until===Infinity)break;
+   if(a<until){ai++;go(a,true);}else go(until,false);ph='move';if(last.st>T)break;}}
+ return {T,mv};}
+function schedAt(s,t){let lo=0,hi=s.mv.length;while(lo<hi){const m=(lo+hi)>>1;if(s.mv[m].st<=t)lo=m+1;else hi=m;}return lo-1;}
+let hInfo=null;
+function headAngleNow(t){const dom=exporting||!audio.paused;let s=dom?schedA:schedI;
+ if(!s||t>s.T){s=buildSched(dom?(Number.isFinite(audio.duration)?audio.duration+5:900):Math.max(900,t*2),dom?accents:null);if(dom)schedA=s;else schedI=s;}
+ const i=schedAt(s,t),v=moveAngle(s.mv[i],t),acc=viseme>=0?strength('accent'):0;hInfo={s,i,t};
+ let a=MAXA*strength('head')*v+acc*.012*Math.sin(t*8);if(!exporting){angSm+=(a-angSm)*.25;a=angSm;}return a;}
+function hstatUpdate(){if(!$('t-hareket').classList.contains('on'))return;let s='—';
+ if(!strength('head'))s='Kafa hareketi kapalı (Hareket ayarları).';
+ else if(hInfo){const {s:sc,i,t}=hInfo,m=sc.mv[i],nx=sc.mv[i+1];if(m&&t<m.st+m.dur)s=(m.acc?'Vurgu! ':'')+'Hareket ediyor ('+m.dur.toFixed(1)+' sn)';else s='Bekliyor: '+(nx?(nx.st-t).toFixed(1)+' sn':(hm==='acc'?'vurgu bekleniyor':'—'));}
+ if(hm!=='rand')s+=' · '+(accState||'Vurgular için "Ses ve konuşma" sekmesinden ses yükleyin.');$('hstat').textContent=s;}
+setInterval(hstatUpdate,250);
+async function analyseAccents(f){accRms=null;accents=[];schedA=null;accState='Seste vurgular aranıyor...';
+ try{const ac=new (window.AudioContext||window.webkitAudioContext)(),buf=await ac.decodeAudioData(await f.arrayBuffer());ac.close();
+  const ch=buf.numberOfChannels,sr=buf.sampleRate,n=buf.length,data=[];for(let i=0;i<ch;i++)data.push(buf.getChannelData(i));
+  const hop=Math.round(sr/60),win=1024,cnt=Math.floor(n/hop),r=new Float32Array(cnt);
+  for(let k=0;k<cnt;k++){const s=k*hop,e=Math.min(n,s+win);let sum=0;for(let j=s;j<e;j++){let v=0;for(let c=0;c<ch;c++)v+=data[c][j];v/=ch;sum+=v*v;}r[k]=Math.sqrt(sum/Math.max(1,e-s));}
+  if($('audioFile').files[0]!==f)return;accRms=r;accHop=hop/sr;findAccents();}catch(e){accState='Seste vurgu okunamadı: '+e.message;}}
+function findAccents(){accents=[];schedA=null;if(!accRms)return;const k=2.2-(+$('sens').value)*.12;let avg=0,last=-1;
+ for(let i=0;i<accRms.length;i++){const t=i*accHop,r=accRms[i];if(t>.4&&r>.02&&r>avg*k&&t-last>.4){accents.push(t);last=t;}avg=avg*.93+r*.07;}
+ accState='Seste '+accents.length+' vurgu bulundu.';}
+function setHM(m){hm=m;try{localStorage.setItem('fs47hm',m);}catch(e){}document.querySelectorAll('#hmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ $('waitBox').style.display=m==='acc'?'none':'';$('sensBox').style.display=m==='rand'?'none':'';
+ $('hmodeInfo').textContent={rand:'Baş arada bir kendiliğinden döner, sonra rastgele süre bekler. Sesle ilgisi yok.',mix:'Kendiliğinden hareketlere ek olarak ses vurgularında da döner.',acc:'Baş yalnız ses vurgularında döner; aradaki zamanda durur.'}[m];schedA=schedI=null;}
+document.querySelectorAll('#hmode button').forEach(b=>b.onclick=()=>setHM(b.dataset.m));
+function motionLabels(){const sp=+$('spd').value;$('spdV').textContent=sp<=3?'Yavaş':sp<=7?'Orta':'Hızlı';const [a,b]=waitRange(),f=v=>String(Math.round(v*10)/10).replace('.',',');$('waitV').textContent=f(a)+' – '+f(b)+' sn';const se=+$('sens').value;$('sensV').textContent=se<=3?'Düşük':se<=7?'Orta':'Yüksek';}
+$('spd').oninput=$('wMin').oninput=$('wMax').oninput=()=>{motionLabels();schedA=schedI=null;};$('sens').oninput=()=>{motionLabels();findAccents();};
+
+/* ---- saç: katmandan seç (V4.6) ya da renkle seç (V4.5) ---- */
+let mask=null,maskW=512,maskH=512,maskCanvas=null,maskBox=null,hairMode='color',addMode=true,editPx=null;const hairTmp=document.createElement('canvas'),hairCtx=hairTmp.getContext('2d');
+function maskKey(){return 'fs47mask:'+avatarKey;}
+function pack(m){const b=new Uint8Array(Math.ceil(m.length/8));for(let i=0;i<m.length;i++)if(m[i])b[i>>3]|=1<<(i&7);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);}
+function unpack(s,n){const r=atob(s),m=new Uint8Array(n);for(let i=0;i<n;i++)m[i]=(r.charCodeAt(i>>3)>>(i&7))&1;return m;}
+function loadHair(){mask=null;editPx=null;he.hidden=true;const c=$('avatarCanvas');maskW=512;maskH=Math.max(1,Math.round(512*c.height/c.width));try{const s=JSON.parse(localStorage.getItem(maskKey())||'null');if(s&&s.w===maskW&&s.h===maskH)mask=unpack(s.d,maskW*maskH);}catch(e){}maskChanged(false);hairMode=layeredHair()?'layer':'color';updHairUI();}
+function maskChanged(save){let n=0,t=maskH,b=-1,l=maskW,r=-1;if(mask)for(let y=0;y<maskH;y++)for(let x=0;x<maskW;x++)if(mask[y*maskW+x]){n++;if(y<t)t=y;if(y>b)b=y;if(x<l)l=x;if(x>r)r=x;}
+ if(!n){mask=null;maskCanvas=null;maskBox=null;}else{maskCanvas=document.createElement('canvas');maskCanvas.width=maskW;maskCanvas.height=maskH;const x=maskCanvas.getContext('2d'),id=x.createImageData(maskW,maskH);for(let i=0;i<mask.length;i++)if(mask[i])id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=id.data[i*4+3]=255;x.putImageData(id,0,0);const s=$('avatarCanvas').width/maskW;maskBox={t:Math.floor(t*s),b:Math.ceil((b+1)*s),l:Math.floor(l*s),r:Math.ceil((r+1)*s),s};}
+ if(save&&avatar){try{if(mask)localStorage.setItem(maskKey(),JSON.stringify({w:maskW,h:maskH,d:pack(mask)}));else localStorage.removeItem(maskKey());}catch(e){}}hairStatusText();}
+function hairStatusText(){let s;if(!avatar)s='Önce avatar yükleyin.';else if(hairMode==='layer'){const on=['hair_top','hair_front'].filter(n=>avatar.imgs[n]&&$('m_'+n).checked);s=on.length?'Oynayan saç katmanları: '+on.join(', ')+'.':'Saç katmanları kapalı; saç oynamaz.';}
+ else if(mask){let n=0;for(const v of mask)n+=v;s='Seçilen saç alanı: %'+String(Math.round(n/mask.length*1000)/10).replace('.',',')+' — kaydedildi. "Saç hareketi (renkle seçilen)" ayarıyla oynar.';}else s='Saç alanı seçilmedi.';$('hairStatus').textContent=s;}
+function updHairUI(){const lay=layeredHair();$('mLayer').disabled=!lay;$('mLayer').title=lay?'':'Bu avatarda ayrı saç katmanı yok (eski tip avatar).';if(!lay&&hairMode==='layer')hairMode='color';
+ $('mLayer').classList.toggle('on',hairMode==='layer');$('mColor').classList.toggle('on',hairMode==='color');$('pLayer').style.display=hairMode==='layer'?'':'none';$('pColor').style.display=hairMode==='color'?'':'none';
+ const ch=$('hairChips');ch.innerHTML='';if(lay)for(const n of ['hair_top','hair_front'])if(avatar.imgs[n]){const b=document.createElement('button');b.textContent=n==='hair_top'?'Üst saç (hair_top)':'Ön saç (hair_front)';b.classList.toggle('on',$('m_'+n).checked);b.onclick=()=>{$('m_'+n).checked=!$('m_'+n).checked;updHairUI();};ch.append(b);}
+ if(hairMode==='layer'&&avatar&&!he.hidden)drawEditor();hairStatusText();}
+function setHairMode(m){hairMode=m;updHairUI();if(m==='layer')openEditor();else drawEditor();}
+$('mLayer').onclick=()=>setHairMode('layer');$('mColor').onclick=()=>setHairMode('color');
+function openEditor(){if(!avatar){$('hairStatus').textContent='Önce avatar yükleyin.';return;}const W=$('avatarCanvas').width,H=$('avatarCanvas').height;he.width=maskW;he.height=maskH;he.hidden=false;
+ const c=document.createElement('canvas');c.width=maskW;c.height=maskH;const g=c.getContext('2d',{willReadFrequently:true});g.scale(maskW/W,maskH/H);layerDraw(g,avatar.imgs.head,avatar.m.layers.find(l=>l.name==='head')||{},W,H);editPx=g.getImageData(0,0,maskW,maskH).data;drawEditor();}
+function drawEditor(){if(he.hidden||!avatar)return;hc.clearRect(0,0,he.width,he.height);hc.drawImage($('avatarCanvas'),0,0,he.width,he.height);const o=document.createElement('canvas');o.width=he.width;o.height=he.height;const ox=o.getContext('2d');
+ if(hairMode==='layer'){const W=$('avatarCanvas').width,H=$('avatarCanvas').height;for(const n of ['hair_top','hair_front']){const im=avatar.imgs[n];if(!im)continue;ox.clearRect(0,0,o.width,o.height);ox.globalCompositeOperation='source-over';ox.save();ox.scale(o.width/W,o.height/H);layerDraw(ox,im,avatar.m.layers.find(l=>l.name===n)||{},W,H);ox.restore();ox.globalCompositeOperation='source-in';ox.fillStyle=$('m_'+n).checked?(n==='hair_top'?'rgba(79,224,182,.55)':'rgba(255,176,46,.55)'):'rgba(160,160,160,.35)';ox.fillRect(0,0,o.width,o.height);hc.drawImage(o,0,0);}}
+ else if(mask){const id=ox.createImageData(maskW,maskH),d=id.data;for(let p=0;p<mask.length;p++){if(!mask[p])continue;const X=p%maskW,Y=(p/maskW)|0,edge=X===0||Y===0||X===maskW-1||Y===maskH-1||!mask[p-1]||!mask[p+1]||!mask[p-maskW]||!mask[p+maskW];const j=p*4;d[j]=79;d[j+1]=224;d[j+2]=182;d[j+3]=edge?255:110;}ox.putImageData(id,0,0);hc.drawImage(o,0,0);}}
+function fill(x,y,tol){const W=maskW,H=maskH,px=editPx,out=new Uint8Array(W*H),i0=(y*W+x)*4;if(px[i0+3]<20)return out;const r=px[i0],g=px[i0+1],b=px[i0+2],t2=tol*tol,st=[y*W+x];out[y*W+x]=1;
+ while(st.length){const p=st.pop(),X=p%W,Y=(p/W)|0;for(const q of [X>0?p-1:-1,X<W-1?p+1:-1,Y>0?p-W:-1,Y<H-1?p+W:-1]){if(q<0||out[q])continue;const j=q*4;if(px[j+3]<20)continue;const dr=px[j]-r,dg=px[j+1]-g,db=px[j+2]-b,k=p*4,er=px[j]-px[k],eg=px[j+1]-px[k+1],eb=px[j+2]-px[k+2];if(dr*dr+dg*dg+db*db<=t2*2.6&&er*er+eg*eg+eb*eb<=t2*.35){out[q]=1;st.push(q);}}}return out;}
+he.onpointerdown=e=>{if(hairMode!=='color'||!editPx)return;const r=he.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*maskW),y=Math.floor((e.clientY-r.top)/r.height*maskH);if(x<0||y<0||x>=maskW||y>=maskH)return;
+ let tol=+$('tol').value,f=fill(x,y,tol),n=0;for(const v of f)n+=v;let cut=false;while(n>maskW*maskH*.06&&tol>12){tol=Math.round(tol*.8);f=fill(x,y,tol);n=0;for(const v of f)n+=v;cut=true;}if(!n){$('hairStatus').textContent='Bu nokta saydam. Saçın üstüne tıklayın.';return;}if(!mask)mask=new Uint8Array(maskW*maskH);for(let i=0;i<f.length;i++)if(f[i])mask[i]=addMode?1:0;maskChanged(true);drawEditor();if(cut)$('hairStatus').textContent+=' (Seçim yüze taşıyordu; benzerlik bu tıklama için '+tol+'\'e düşürüldü.)';};
+$('hairSelect').onclick=()=>{setHairMode('color');openEditor();$('hairStatus').textContent='Önizlemede saça tıklayın. Kaçan yere tekrar tıklayın; fazlası için "− Çıkar".';};
+$('hairDone').onclick=()=>{he.hidden=true;hairStatusText();};
+$('hairClear').onclick=()=>{mask=null;maskChanged(true);drawEditor();};
+$('addB').onclick=()=>{addMode=true;$('addB').classList.add('on');$('subB').classList.remove('on');};$('subB').onclick=()=>{addMode=false;$('subB').classList.add('on');$('addB').classList.remove('on');};
+$('tol').oninput=()=>{$('tolV').textContent=$('tol').value;};
+for(const n of ['hair_top','hair_front'])$('m_'+n).addEventListener('change',updHairUI);
+/* renkle seçilen saç: kök (alt kenar) sabit, uçlar sağa-sola salınır */
+function hairWarp(c,t){const a=strength('hair');if(!a||!maskCanvas||!maskBox||layeredHair()&&hairMode==='layer')return;const {t:top,b:bot,l,r,s}=maskBox,bw=r-l,bh=bot-top;if(bw<3||bh<3)return;
+ if(hairTmp.width!==bw||hairTmp.height!==bh){hairTmp.width=bw;hairTmp.height=bh;}hairCtx.globalCompositeOperation='source-over';hairCtx.clearRect(0,0,bw,bh);hairCtx.drawImage(c,l,top,bw,bh,0,0,bw,bh);hairCtx.globalCompositeOperation='destination-in';hairCtx.drawImage(maskCanvas,l/s,top/s,bw/s,bh/s,0,0,bw,bh);hairCtx.globalCompositeOperation='source-over';
+ const amp=c.width*.012*a*(Math.sin(t*3.2)+.35*Math.sin(t*6.1)),step=Math.max(1,Math.round(c.height/512)),ctx=c.getContext('2d');
+ for(let y=0;y<bh;y+=step){const n=Math.min(step,bh-y),w=(bh-(y+n/2))/bh,dx=amp*w*w;if(Math.abs(dx)<.05)continue;ctx.drawImage(hairTmp,0,y,bw,n,l+dx,top+y,bw,n);}}
+
+/* ---- başlangıç ---- */
+setVer();setHM(hm);motionLabels();libRender();
+</script></html>

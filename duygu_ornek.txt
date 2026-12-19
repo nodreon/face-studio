@@ -1,0 +1,14 @@
+# Face Studio — duygu zaman çizelgesi örneği
+# Her satır: zaman ve duygu. Zaman "dakika:saniye" ya da yalnız saniye olabilir.
+# Sıra, büyük-küçük harf ve Türkçe karakter önemli değil (ör. "saskin" da olur).
+# Duygular: Nötr, Mutlu, Üzgün, Öfkeli, Şaşkın, Korkmuş, İğrenmiş, Endişeli, Kahkaha, Ağlayan,
+#   Utangaç, Şüpheci, Kibirli, Kararlı, Yorgun, Uykulu, Sıkılmış, Kafası karışmış, Heyecanlı,
+#   Acı çeken, Hayal kırıklığı, Alaycı, Tiksinmiş, Rahatlamış, Dehşete düşmüş
+# "#" ile başlayan satırlar okunmaz.
+
+0:00 Nötr
+0:03.5 Mutlu
+0:07.2 Şaşkın
+0:12 Öfkeli
+0:15.5 Üzgün
+0:19 Nötr
