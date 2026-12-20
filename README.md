@@ -31,6 +31,14 @@ Windows "Bilinmeyen yayımcı" uyarısı verirse **Ek bilgi → Yine de çalış
 3. ChatGPT avatarı ve parça sayfalarını gösterir. Beğenirseniz **devam** yazın.
 4. Verdiği `avatar.zip` dosyasını indirip programda **Avatar ZIP'ini yükleyin** adımından açın.
 
+### Ayrı kafa ve gövde (V11, isteğe bağlı)
+
+Konuşurken el kol hareketi yapan bir gövde için iki ayrı ZIP üretilir:
+- **Kafa:** **V11 kafa promptunu kopyala** (`promptlar/prompt_v11_kafa.txt`). Boyunsuz kafa; `head_interface.json` içinde bağlantı noktası, boyun ve yüz ten rengi bulunur.
+- **Gövde:** **V11 gövde promptunu kopyala** (`promptlar/prompt_v11_govde.txt`). 6 kareli el hareketi klipleri ve `body_manifest.json`.
+
+Avatar adımında önce kafa ZIP'ini, sonra gövde ZIP'ini yükleyin. Kafa gövdeye kendiliğinden takılır (yaka çenenin altına gelecek şekilde), gövdenin boyun teni kafanın boyun rengine, elleri yüz rengine boyanır. **Kafa boyutu / yatay / dikey konum** kaydırıcılarıyla elle de ayarlanabilir.
+
 Program iki tür avatar ZIP'ini de açar: saç katmanlı yeni tip (83 parça) ve eski tip (81 parça). Eski tipte saçın oynaması için **Doğal hareket → Saç seçimi → Renkle seç** ile saça tıklayın.
 
 ## Kullanım
@@ -43,7 +51,8 @@ Soldaki menüyü sırayla izleyin: **Avatar → Ses ve konuşma → Duygu → Do
   - *Zaman çizelgesi* kutusuna her satıra zaman ve duygu yazın (`0:03.5 Mutlu`, `12 şaşkın`), **Çizelgeyi uygula**'ya basın. Hazır örnek için **Örneği yükle** ya da depodaki [`duygu_ornek.txt`](duygu_ornek.txt).
   - *Ses çalarken tıkladığım duyguyu o saniyeye yaz* seçeneğini açın, sesi oynatın ve doğru anlarda duygu düğmelerine basın; çizelge kendiliğinden yazılır. **TXT olarak kaydet** ile saklayın.
 - **Doğal hareket:** Baş hareketi için *Kendiliğinden / Karışık / Yalnız vurgularda*, hız ve bekleme süresi ayarlanır.
-- **Video çıktısı:** Çözünürlük, kadraj ve arka planı seçip **Video oluştur**'a basın.
+- **Video çıktısı:** Çözünürlük, kadraj ve arka planı (renk çubukları, düz renk, şeffaf, resim ya da video) seçip **Video oluştur**'a basın.
+- **Hızlı ekran kaydı:** İşleme beklemeden sahneyi gerçek zamanlı kaydeder (şeffaf seçiliyse şeffaf WebM, değilse MP4). Kayıt sırasında sekme önde kalmalıdır.
 
 ## Sorun giderme
 
