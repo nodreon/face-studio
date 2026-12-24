@@ -2,6 +2,14 @@
 
 Ses dosyasından konuşan 2D avatar videosu yapan, bilgisayarınızda çalışan ücretsiz bir program (Windows).
 
+**English:** A free Windows app that runs on your own computer and turns an audio file into a talking 2D avatar video. [Read more in English](#english-short)
+
+![Face Studio ile hazırlanmış konuşan avatar](resimler/konusan-avatar.gif)
+
+**[⬇ Face Studio V5'i indirin (ZIP)](https://github.com/nodreon/face-studio/releases/latest/download/Face-Studio-V5.zip)**
+
+![Face Studio V5 programı: solda adımlar, ortada konuşan yüz, sağda duygu ayarları](resimler/program.png)
+
 - Ağız, sesle senkronize oynar (Rhubarb Lip Sync).
 - 25 duygu ve ifade: elle, zaman çizelgesiyle ya da isteğe bağlı otomatik duygu analiziyle.
 - Doğal hareket: baş boyundan sağa sola döner, saç oynar, nefes ve omuz hareketi.
@@ -17,7 +25,7 @@ Ses dosyasından konuşan 2D avatar videosu yapan, bilgisayarınızda çalışan
 
 ## Kurulum
 
-1. Sağ üstteki **Code → Download ZIP** ile indirin ve ZIP'i yeni bir klasöre çıkarın.
+1. [**Face-Studio-V5.zip**](https://github.com/nodreon/face-studio/releases/latest/download/Face-Studio-V5.zip) dosyasını indirin ve ZIP'i yeni bir klasöre çıkarın.
 2. Klasördeki **`start.bat`** dosyasına çift tıklayın.
    - İlk açılışta kurulum kendiliğinden başlar. Python yoksa `winget` ile Python 3.11 kurulur; FFmpeg ve Rhubarb indirilir.
    - Kurulum bitince program tarayıcıda açılır: `http://127.0.0.1:8765`
@@ -168,7 +176,7 @@ Kurulum sırasında indirilir, bu depoya dahil değildir:
 
 ## English (short)
 
-Face Studio V5 is a free, local Windows app that turns audio into a talking 2D avatar video (lip sync, 25 emotions, natural head/hair motion, MP4 or transparent WebM export). New in V5: up to 4 avatars in one scene talking to each other, listeners looking at the speaker, named and automatic saved settings, and a foreground image. Download the ZIP, extract it, and run `start.bat`; the first run installs everything it needs. Avatars are made with ChatGPT using the prompts in `promptlar/` (the prompts and UI are in Turkish).
+Face Studio V5 is a free, local Windows app that turns audio into a talking 2D avatar video (lip sync, 25 emotions, natural head/hair motion, MP4 or transparent WebM export). New in V5: up to 4 avatars in one scene talking to each other, listeners looking at the speaker, named and automatic saved settings, and a foreground image. [Download the ZIP](https://github.com/nodreon/face-studio/releases/latest/download/Face-Studio-V5.zip), extract it, and run `start.bat`; the first run installs everything it needs. Avatars are made with ChatGPT using the prompts in `promptlar/` (the prompts and UI are in Turkish).
 
 ## Lisans
 
